@@ -3,11 +3,12 @@
     "description": "slugifies even utf-8 chars!",
     "version": "12.0.2",
     "type": "module",
+    "workspaces": ["packages/*"],
     "homepage": "https://github.com/Trott/slug",
     "author": "dodo (https://github.com/dodo)",
     "repository": {
         "type": "git",
-        "url": "git://github.com/Trott/slug.git"
+        "url": "https://github.com/Trott/slug"
     },
     "bugs": "https://github.com/Trott/slug/issues",
     "main": "slug.js",
@@ -28,47 +29,14 @@
         "url"
     ],
     "scripts": {
-        "test": "standard && c8 --100 node --test test/*.js && web-test-runner test/**/*.js --node-resolve",
+        "test": "standard && c8 --100 node --test test/*.js && node --test packages/*/test/*.js && web-test-runner test/**/*.js --node-resolve",
         "benchmark": "node benchmark/benchmark.js"
     },
     "devDependencies": {
         "@esm-bundle/chai": "^4.3.4-fix.0",
-        "@semantic-release/changelog": "^8.0.0",
-        "@semantic-release/git": "^12.0.0",
         "@web/test-runner": "^1.0.0",
         "c8": "^12.0.0",
-        "semantic-release": "^26.0.1",
         "standard": "^17.1.0"
     },
-    "license": "MIT",
-    "release": {
-        "branches": [
-            "main",
-            {
-                "name": "beta",
-                "prerelease": true
-            }
-        ],
-        "plugins": [
-            "@semantic-release/commit-analyzer",
-            "@semantic-release/release-notes-generator",
-            [
-                "@semantic-release/changelog",
-                {
-                    "changelogFile": "CHANGELOG.md"
-                }
-            ],
-            "@semantic-release/npm",
-            [
-                "@semantic-release/git",
-                {
-                    "assets": [
-                        "CHANGELOG.md",
-                        "package.json"
-                    ],
-                    "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
-                }
-            ]
-        ]
-    }
+    "license": "MIT"
 }

@@ -1,3 +1,9 @@
+## [12.0.2](https://github.com/Trott/slug/compare/v12.0.1...v12.0.2) (2026-12-28)
+
+### Bug Fixes
+
+* preserve Latin X and x in Bulgarian slugs ([#582](https://github.com/Trott/slug/issues/582)) ([fc03897](https://github.com/Trott/slug/commit/fc03897ae44ef98a1ca35b95ee10e4b6449a5934))
+
 ## [12.0.1](https://github.com/Trott/slug/compare/v12.0.0...v12.0.1) (2026-07-21)
 
 

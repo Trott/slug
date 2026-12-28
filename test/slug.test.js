@@ -765,8 +765,8 @@ describe('slug', function () {
       у: 'u',
       Ф: 'F',
       ф: 'f',
-      X: 'H',
-      x: 'h',
+      Х: 'H',
+      х: 'h',
       Ц: 'Ts',
       ц: 'ts',
       Ч: 'Ch',
@@ -788,6 +788,10 @@ describe('slug', function () {
       const replacement = charMap[char]
       assert.strictEqual(slug('foo ' + char + ' bar baz', { locale: 'bg' }), 'foo-' + replacement.toLowerCase() + '-bar-baz', 'replacing \'' + char + '\'')
     }
+  })
+
+  it('should not change latin x if bulgarian locale provided', function () {
+    assert.strictEqual(slug('Xavier Lux', { locale: 'bg' }), 'xavier-lux')
   })
 
   it('should replace serbian chars if locale provided', function () {

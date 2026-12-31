@@ -558,6 +558,36 @@ describe('slug', function () {
     }
   })
 
+  it('should not drop accented letters without an entry of their own', function () {
+    const words = {
+      Muḥammad: 'muhammad', // Arabic, transliterated
+      'Ĉu ŝi': 'cu-si', // Esperanto
+      Dŵr: 'dwr', // Welsh
+      nǎinai: 'nainai', // Pinyin
+      Ṣẹ́gun: 'segun', // Yoruba
+      Ǽlfred: 'aelfred', // Old English
+      ὅμηρος: 'omhros', // Greek with a breathing mark
+      Ѓорѓи: 'gorgi', // Macedonian
+      قائد: 'kayd', // Arabic
+      مسؤول: 'msool' // Arabic
+    }
+    for (const word in words) {
+      assert.strictEqual(slug(word), words[word], 'replacing \'' + word + '\'')
+    }
+  })
+
+  it('should give an accented Latin letter the replacement of its base letter', function () {
+    for (const [first, last] of [[0x00C0, 0x024F], [0x1E00, 0x1EFF]]) {
+      for (let code = first; code <= last; code++) {
+        const letter = String.fromCharCode(code)
+        const base = letter.normalize('NFD').charAt(0)
+        if (base !== letter && /[A-Za-z]/.test(base)) {
+          assert.notStrictEqual(slug.charmap[letter], undefined, 'missing \'' + letter + '\'')
+        }
+      }
+    }
+  })
+
   it('should replace kazakh chars', function () {
     const charMap = {
       Ә: 'AE',

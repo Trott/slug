@@ -778,6 +778,19 @@ const initialCharmap = {
   ת: 't'
 }
 
+// An accented letter without an entry of its own gets the one of the letter it is
+// built on, so that it is not dropped: ĉ => c, ḥ => h, ὅ => o, ئ => y
+for (const [first, last] of [[0x00C0, 0x06D3], [0x1E00, 0x1FFC]]) {
+  for (let code = first; code <= last; code++) {
+    const letter = String.fromCharCode(code)
+    const base = letter.normalize('NFD').charAt(0)
+    if (base !== letter && !initialCharmap[letter] && /\p{L}/u.test(letter)) {
+      const replacement = /[A-Za-z]/.test(base) ? base : initialCharmap[base]
+      if (replacement) { initialCharmap[letter] = replacement }
+    }
+  }
+}
+
 slug.charmap = Object.assign({}, initialCharmap)
 slug.multicharmap = Object.assign({}, initialMulticharmap)
 slug.defaults = {

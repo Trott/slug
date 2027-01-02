@@ -15,6 +15,7 @@
         "slug": "cli.js"
     },
     "files": [
+        "cli.js",
         "slug.js"
     ],
     "keywords": [

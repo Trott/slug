@@ -1,3 +1,13 @@
+# [13.0.0-beta.1](https://github.com/Trott/slug/compare/v12.0.2...v13.0.0-beta.1) (2027-01-02)
+
+### chore
+
+* ESM only ([674d6ed](https://github.com/Trott/slug/commit/674d6ede7b9e9215a4c451437603528cc7eed37a))
+
+### BREAKING CHANGES
+
+* module is now ESM only
+
 ## [12.0.2](https://github.com/Trott/slug/compare/v12.0.1...v12.0.2) (2026-12-28)
 
 ### Bug Fixes

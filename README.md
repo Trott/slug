@@ -12,6 +12,10 @@ Make strings URL-safe.
 npm install slug
 ```
 
+Official optional locale packages use the `@slug-locales` scope. For example,
+`npm install slug @slug-locales/hi` and then `import '@slug-locales/hi'` to
+register Hindi mappings. Imported mappings remain available after `slug.reset()`.
+
 If you are using TypeScript you can install the accompanying types
 
 ```
@@ -45,20 +49,6 @@ print(slug('Telephone-Number')) // lower case by default
 print(slug('Telephone-Number', {lower: false})) // If you want to preserve case
 // > Telephone-Number
 
-// We try to provide sensible defaults.
-// So Cyrillic text will be transliterated as if it were Russian:
-print(slug('маленький подъезд'))
-// > malenkij-poduezd
-
-// But maybe you know it's Bulgarian:
-print(slug('маленький подъезд', { locale: 'bg' }))
-// > malenykiy-podaezd
-
-// To set the default locale:
-slug.setLocale('bg')
-print(slug('маленький подъезд'))
-// > malenykiy-podaezd
-
 print(slug('unicode is ☢'))
 // > unicode-is
 
@@ -67,7 +57,7 @@ print(slug('unicode ♥ is ☢'))
 // > unicode-is-radioactive
 
 // slug.extend() modifies the default charmap for the entire process.
-// If you need to reset charmap, multicharmap, and the default locale, use slug.reset():
+// If you need to reset charmap and multicharmap, use slug.reset():
 
 slug.reset()
 print(slug('unicode ♥ is ☢'))

@@ -1,3 +1,15 @@
+# Changelog
+
+## [13.0.0-beta.1](https://github.com/Trott/slug/compare/v12.0.2...v13.0.0-beta.1) (2027-01-02)
+
+### chore
+
+* ESM only ([674d6ed](https://github.com/Trott/slug/commit/674d6ede7b9e9215a4c451437603528cc7eed37a))
+
+### BREAKING CHANGES
+
+* module is now ESM only
+
 ## [12.0.2](https://github.com/Trott/slug/compare/v12.0.1...v12.0.2) (2026-12-28)
 
 ### Bug Fixes
@@ -11,7 +23,7 @@
 
 * sanitize disallowed characters when replacement is an empty string([#559](https://github.com/Trott/slug/issues/559)) ([a330fce](https://github.com/Trott/slug/commit/a330fce3ad198b390e8c6f8385322fe2f739bb51))
 
-# [12.0.0](https://github.com/Trott/slug/compare/v11.0.1...v12.0.0) (2026-07-19)
+## [12.0.0](https://github.com/Trott/slug/compare/v11.0.1...v12.0.0) (2026-07-19)
 
 
 ### chore
@@ -30,7 +42,7 @@
 
 * fix error in README documentation of pretty modeE ([59988de](https://github.com/Trott/slug/commit/59988de075d6affc9e8cc958ee4f47fecd8ba6bc))
 
-# [11.0.0](https://github.com/Trott/slug/compare/v10.0.0...v11.0.0) (2025-05-22)
+## [11.0.0](https://github.com/Trott/slug/compare/v10.0.0...v11.0.0) (2025-05-22)
 
 
 ### chore
@@ -44,7 +56,7 @@
 * Strings will throw if not well-formed (lone surrogates).
 * update supported Node.js versions to 20.x and later
 
-# [10.0.0](https://github.com/Trott/slug/compare/v9.1.0...v10.0.0) (2024-10-17)
+## [10.0.0](https://github.com/Trott/slug/compare/v9.1.0...v10.0.0) (2024-10-17)
 
 
 * ESM only + move to webtestrunnner ([#467](https://github.com/Trott/slug/issues/467)) ([a8db3ed](https://github.com/Trott/slug/commit/a8db3edebf0dad4b44f6ba5396accca60a7db084))
@@ -61,14 +73,14 @@ script tags are no longer supported.
 
 * chore: fail CLI tests if coverage is not 100%
 
-# [9.1.0](https://github.com/Trott/slug/compare/v9.0.0...v9.1.0) (2024-05-24)
+## [9.1.0](https://github.com/Trott/slug/compare/v9.0.0...v9.1.0) (2024-05-24)
 
 
 ### Features
 
 * add `remove` option field to playground ([#445](https://github.com/Trott/slug/issues/445)) ([8888d69](https://github.com/Trott/slug/commit/8888d69455671bfbe990ae13755735a2a38fa504))
 
-# [9.0.0](https://github.com/Trott/slug/compare/v8.2.3...v9.0.0) (2024-03-07)
+## [9.0.0](https://github.com/Trott/slug/compare/v8.2.3...v9.0.0) (2024-03-07)
 
 
 ### chore
@@ -101,21 +113,21 @@ script tags are no longer supported.
 
 * use correct path for CLI ([#352](https://github.com/Trott/slug/issues/352)) ([f163bd2](https://github.com/Trott/slug/commit/f163bd2be141390358b52fa80261d66dfe5ed71d))
 
-# [8.2.0](https://github.com/Trott/slug/compare/v8.1.0...v8.2.0) (2022-10-02)
+## [8.2.0](https://github.com/Trott/slug/compare/v8.1.0...v8.2.0) (2022-10-02)
 
 
 ### Features
 
 * add a minimal CLI ([#351](https://github.com/Trott/slug/issues/351)) ([92004e7](https://github.com/Trott/slug/commit/92004e7421a145023983eeb956015243f0098ee9))
 
-# [8.1.0](https://github.com/Trott/slug/compare/v8.0.0...v8.1.0) (2022-10-02)
+## [8.1.0](https://github.com/Trott/slug/compare/v8.0.0...v8.1.0) (2022-10-02)
 
 
 ### Features
 
 * add a (painfully minimal) web playground ([#350](https://github.com/Trott/slug/issues/350)) ([4e1aa40](https://github.com/Trott/slug/commit/4e1aa408032e36c59b906464da43888972cc9037))
 
-# [8.0.0](https://github.com/Trott/slug/compare/v7.0.0...v8.0.0) (2022-08-31)
+## [8.0.0](https://github.com/Trott/slug/compare/v7.0.0...v8.0.0) (2022-08-31)
 
 
 ### chore
@@ -127,7 +139,7 @@ script tags are no longer supported.
 
 * Loading via AMD will no longer work out-of-the-box.
 
-# [7.0.0](https://github.com/Trott/slug/compare/v6.1.0...v7.0.0) (2022-08-31)
+## [7.0.0](https://github.com/Trott/slug/compare/v6.1.0...v7.0.0) (2022-08-31)
 
 
 ### chore
@@ -139,14 +151,14 @@ script tags are no longer supported.
 
 * Drop support for Node.js earlier than 14.x.
 
-# [6.1.0](https://github.com/Trott/slug/compare/v6.0.0...v6.1.0) (2022-08-31)
+## [6.1.0](https://github.com/Trott/slug/compare/v6.0.0...v6.1.0) (2022-08-31)
 
 
 ### Features
 
 * add fallback option ([#342](https://github.com/Trott/slug/issues/342)) ([b703043](https://github.com/Trott/slug/commit/b703043ff369392b141fb6d44d6b554516d9fc69)), closes [#341](https://github.com/Trott/slug/issues/341)
 
-# [6.0.0](https://github.com/Trott/slug/compare/v5.3.0...v6.0.0) (2022-08-16)
+## [6.0.0](https://github.com/Trott/slug/compare/v5.3.0...v6.0.0) (2022-08-16)
 
 
 ### chore
@@ -158,14 +170,14 @@ script tags are no longer supported.
 
 * drop support for IE11
 
-# [5.3.0](https://github.com/Trott/slug/compare/v5.2.0...v5.3.0) (2022-03-04)
+## [5.3.0](https://github.com/Trott/slug/compare/v5.2.0...v5.3.0) (2022-03-04)
 
 
 ### Features
 
 * add bugs entry to package.json ([ca72836](https://github.com/Trott/slug/commit/ca72836f3f2b25ac9476e3f1ebcb997db1ba0f26))
 
-# [5.2.0](https://github.com/Trott/slug/compare/v5.1.1...v5.2.0) (2021-12-27)
+## [5.2.0](https://github.com/Trott/slug/compare/v5.1.1...v5.2.0) (2021-12-27)
 
 
 ### Features
@@ -179,7 +191,7 @@ script tags are no longer supported.
 
 * consolidate replacement chars from extend() ([#267](https://github.com/Trott/slug/issues/267)) ([df7a488](https://github.com/Trott/slug/commit/df7a488a183477c4851868e94eaeab7830a07ff3))
 
-# [5.1.0](https://github.com/Trott/slug/compare/v5.0.1...v5.1.0) (2021-06-15)
+## [5.1.0](https://github.com/Trott/slug/compare/v5.0.1...v5.1.0) (2021-06-15)
 
 
 ### Features
@@ -193,7 +205,7 @@ script tags are no longer supported.
 
 * enable characters composed of multiple code points in .extend() ([#217](https://github.com/Trott/slug/issues/217)) ([5919b6d](https://github.com/Trott/slug/commit/5919b6d407b08d58f4ed1ea65d3d01736e0f37a5))
 
-# [5.0.0](https://github.com/Trott/slug/compare/v4.1.0...v5.0.0) (2021-05-03)
+## [5.0.0](https://github.com/Trott/slug/compare/v4.1.0...v5.0.0) (2021-05-03)
 
 
 ### chore
@@ -205,7 +217,7 @@ script tags are no longer supported.
 
 * Drop support for Node.js 10.x which is now EOL.
 
-# [4.1.0](https://github.com/Trott/slug/compare/v4.0.4...v4.1.0) (2021-05-03)
+## [4.1.0](https://github.com/Trott/slug/compare/v4.0.4...v4.1.0) (2021-05-03)
 
 
 ### Features
@@ -240,7 +252,7 @@ script tags are no longer supported.
 
 * add Œ/œ ([5abe081](https://github.com/Trott/slug/commit/5abe081a633a2905257e861292d43923c900939a))
 
-# [4.0.0](https://github.com/Trott/slug/compare/v3.5.2...v4.0.0) (2020-10-21)
+## [4.0.0](https://github.com/Trott/slug/compare/v3.5.2...v4.0.0) (2020-10-21)
 
 
 ### chore

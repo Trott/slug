@@ -1,32 +1,56 @@
 name: Release
 
-permissions:
-  id-token: write
-  contents: write
-
 on:
   push:
     branches:
       - main
       - beta
 
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
 jobs:
   release:
-    name: Release
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Release Please (main)
+        if: github.ref_name == 'main'
+        id: main-release
+        uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+      - name: Release Please (beta)
+        if: github.ref_name == 'beta'
+        id: beta-release
+        uses: googleapis/release-please-action@v4
+        with:
+          target-branch: beta
+          config-file: release-please-config-beta.json
+          manifest-file: .release-please-manifest-beta.json
+      - name: Checkout release
+        if: steps.main-release.outputs.release_created == 'true' || steps.beta-release.outputs.release_created == 'true'
         uses: actions/checkout@v6
         with:
-          fetch-depth: 0
+          ref: ${{ steps.main-release.outputs.tag_name || steps.beta-release.outputs.tag_name }}
           persist-credentials: false
       - name: Setup Node.js
+        if: steps.main-release.outputs.release_created == 'true' || steps.beta-release.outputs.release_created == 'true'
         uses: actions/setup-node@v6
         with:
           node-version: lts/*
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
       - name: Install dependencies
+        if: steps.main-release.outputs.release_created == 'true' || steps.beta-release.outputs.release_created == 'true'
         run: npm ci --ignore-scripts
-      - name: Release
+      - name: Test
+        if: steps.main-release.outputs.release_created == 'true' || steps.beta-release.outputs.release_created == 'true'
+        run: npm test
+      - name: Publish packages
+        if: steps.main-release.outputs.release_created == 'true' || steps.beta-release.outputs.release_created == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx semantic-release
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: node publish-packages.js

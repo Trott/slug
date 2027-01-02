@@ -1,0 +1,19 @@
+{
+  "name": "@slug-locales/is",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Trott/slug",
+    "directory": "packages/slug-is"
+  },
+  "version": "0.0.0",
+  "type": "module",
+  "main": "index.js",
+  "files": ["index.js", "slug-is.js"],
+  "peerDependencies": {
+    "slug": ">=12.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT"
+}
